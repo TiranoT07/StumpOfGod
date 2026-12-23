@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Characters" format=3 uid="uid://cgrkdfxffahda"]
+
+[ext_resource type="Script" uid="uid://cjdfy6u51dxb5" path="res://characters.gd" id="1_cct6a"]
+[ext_resource type="Texture2D" uid="uid://c7xtlc4ly6v2t" path="res://melee.png" id="2_rwiu7"]
+
+[resource]
+script = ExtResource("1_cct6a")
+max_hp = 10
+speed = 10
+damage = 4
+aggro = 64
+attack_range = 10
+sprite = ExtResource("2_rwiu7")
+metadata/_custom_type_script = "uid://cjdfy6u51dxb5"

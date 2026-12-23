@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Characters" format=3 uid="uid://c6ft5i37pgpxg"]
+
+[ext_resource type="Script" uid="uid://cjdfy6u51dxb5" path="res://characters.gd" id="1_857hc"]
+[ext_resource type="Texture2D" uid="uid://bsib03jwsn454" path="res://paladin.png" id="2_u0446"]
+
+[resource]
+script = ExtResource("1_857hc")
+max_hp = 20
+speed = 10
+damage = 2
+aggro = 64
+attack_range = 10
+sprite = ExtResource("2_u0446")
+metadata/_custom_type_script = "uid://cjdfy6u51dxb5"

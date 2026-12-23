@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Characters" format=3 uid="uid://csfsgj0rjcm1g"]
+
+[ext_resource type="Script" uid="uid://cjdfy6u51dxb5" path="res://characters.gd" id="1_f33od"]
+[ext_resource type="Texture2D" uid="uid://bytiuer0r836w" path="res://gunner.png" id="2_undft"]
+
+[resource]
+script = ExtResource("1_f33od")
+max_hp = 5
+speed = 15
+damage = 2
+damage_type = "PROYECTILE"
+aggro = 128
+attack_range = 64
+sprite = ExtResource("2_undft")
+metadata/_custom_type_script = "uid://cjdfy6u51dxb5"

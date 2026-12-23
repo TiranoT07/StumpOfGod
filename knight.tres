@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Characters" format=3 uid="uid://dna7xwj2ejbv0"]
+
+[ext_resource type="Script" uid="uid://cjdfy6u51dxb5" path="res://characters.gd" id="1_n0lra"]
+[ext_resource type="Texture2D" uid="uid://c32jsm8kcn1hm" path="res://knight.png" id="2_0yv4r"]
+
+[resource]
+script = ExtResource("1_n0lra")
+max_hp = 15
+speed = 20
+damage = 4
+aggro = 64
+attack_range = 10
+sprite = ExtResource("2_0yv4r")
+metadata/_custom_type_script = "uid://cjdfy6u51dxb5"

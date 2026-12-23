@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://14pu462iupkg"]
+
+[ext_resource type="Script" uid="uid://cvnbcs7ejpd64" path="res://mage_bullet.gd" id="1_oi772"]
+[ext_resource type="Resource" uid="uid://ctqs6p2vmg470" path="res://mage.tres" id="2_22kka"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_q4svr"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 1.5
+gravity = Vector3(-98, 0, 0)
+scale_min = 2.0
+scale_max = 2.0
+hue_variation_min = -1.0
+hue_variation_max = 0.99999994
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rvswv"]
+radius = 1.5
+
+[node name="MageBullet" type="Area2D" unique_id=362003483]
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("1_oi772")
+info = ExtResource("2_22kka")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=451515115]
+amount = 16
+lifetime = 0.3
+process_material = SubResource("ParticleProcessMaterial_q4svr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1764453734]
+shape = SubResource("CircleShape2D_rvswv")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

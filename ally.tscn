@@ -1,0 +1,120 @@
+[gd_scene format=3 uid="uid://dgmc85a8whaqm"]
+
+[ext_resource type="Script" uid="uid://cojw82uc3u8dl" path="res://ally.gd" id="1_ikv81"]
+[ext_resource type="Texture2D" uid="uid://dtnubgnfv14gq" path="res://mage.png" id="2_0mrcl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0mrcl"]
+size = Vector2(8, 8)
+
+[sub_resource type="Animation" id="Animation_ikv81"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_0mrcl"]
+resource_name = "attack"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666669),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, -0.17453292519943295]
+}
+
+[sub_resource type="Animation" id="Animation_bgssa"]
+resource_name = "walk"
+length = 0.43333334
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.03333333, 0.26666665),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.05235988, 0.05235988]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_q4svr"]
+_data = {
+&"RESET": SubResource("Animation_ikv81"),
+&"attack": SubResource("Animation_0mrcl"),
+&"walk": SubResource("Animation_bgssa")
+}
+
+[node name="Ally" type="CharacterBody2D" unique_id=1017597269]
+collision_mask = 32897
+motion_mode = 1
+script = ExtResource("1_ikv81")
+
+[node name="Panel" type="Panel" parent="." unique_id=234598806]
+modulate = Color(1, 1, 1, 0.5764706)
+offset_left = -5.0
+offset_top = 5.0
+offset_right = 5.0
+offset_bottom = 9.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=778812055]
+texture = ExtResource("2_0mrcl")
+
+[node name="Marker2D" type="Marker2D" parent="Sprite2D" unique_id=174481609]
+unique_name_in_owner = true
+position = Vector2(-6.5, -1.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=484991096]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_0mrcl")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1286584557]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_q4svr")
+
+[node name="Aggro" type="Area2D" parent="." unique_id=682135025]
+unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 4
+
+[node name="AttackRange" type="Area2D" parent="." unique_id=920573870]
+unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 4
+
+[node name="Move" type="Timer" parent="." unique_id=400845983]
+unique_name_in_owner = true
+autostart = true
+
+[node name="Attack" type="Timer" parent="." unique_id=1624925688]
+wait_time = 0.05
+autostart = true
+
+[node name="Attacking" type="Timer" parent="." unique_id=1500476869]
+wait_time = 0.05
+autostart = true
+
+[node name="Cooldown" type="Timer" parent="." unique_id=1737740113]
+unique_name_in_owner = true
+one_shot = true
+
+[connection signal="timeout" from="Move" to="." method="_on_move_timeout"]
+[connection signal="timeout" from="Attack" to="." method="_on_attack_timeout"]
+[connection signal="timeout" from="Attacking" to="." method="_on_attacking_timeout"]
+[connection signal="timeout" from="Cooldown" to="." method="_on_cooldown_timeout"]

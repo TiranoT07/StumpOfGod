@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://dkq1d1bmby1w3"]
+
+[ext_resource type="Script" uid="uid://iu87ex3b5nvr" path="res://robot_bullet.gd" id="1_rrlfb"]
+[ext_resource type="Resource" uid="uid://csfsgj0rjcm1g" path="res://gunner.tres" id="2_gyudt"]
+
+[sub_resource type="Gradient" id="Gradient_asdbm"]
+colors = PackedColorArray(0.91796875, 0.084268525, 0.20111048, 1, 0.50390625, 0.04291765, 0.10325575, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ejs4y"]
+gradient = SubResource("Gradient_asdbm")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_asdbm"]
+particle_flag_disable_z = true
+radial_velocity_min = -2.2351742e-05
+radial_velocity_max = 2.9999776
+gravity = Vector3(-98, 0, 0)
+scale_min = 2.0
+scale_max = 2.0
+color_ramp = SubResource("GradientTexture1D_ejs4y")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rrlfb"]
+radius = 1.0
+
+[node name="RobotBullet" type="Area2D" unique_id=90065048]
+collision_layer = 0
+collision_mask = 32769
+script = ExtResource("1_rrlfb")
+info = ExtResource("2_gyudt")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1878621529]
+amount = 4
+lifetime = 0.1
+process_material = SubResource("ParticleProcessMaterial_asdbm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1149788199]
+shape = SubResource("CircleShape2D_rrlfb")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

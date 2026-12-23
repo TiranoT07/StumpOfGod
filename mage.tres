@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Characters" format=3 uid="uid://ctqs6p2vmg470"]
+
+[ext_resource type="Script" uid="uid://cjdfy6u51dxb5" path="res://characters.gd" id="1_bj3fm"]
+[ext_resource type="Texture2D" uid="uid://dtnubgnfv14gq" path="res://mage.png" id="2_th0l0"]
+
+[resource]
+script = ExtResource("1_bj3fm")
+max_hp = 5
+speed = 10
+damage = 2
+damage_type = "PROYECTILE"
+aggro = 128
+attack_range = 64
+sprite = ExtResource("2_th0l0")
+metadata/_custom_type_script = "uid://cjdfy6u51dxb5"

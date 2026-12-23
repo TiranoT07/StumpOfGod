@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dwknfcm2tl5yg"]
+
+[ext_resource type="Texture2D" uid="uid://djoigedp4ut76" path="res://stump.png" id="1_tdylo"]
+[ext_resource type="Script" uid="uid://bdfcl40vtm64h" path="res://stump.gd" id="1_twbc7"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_eow3j"]
+radius = 16.0
+
+[node name="Stump" type="StaticBody2D" unique_id=1941341403]
+collision_layer = 32768
+collision_mask = 0
+script = ExtResource("1_twbc7")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1806445525]
+texture = ExtResource("1_tdylo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=87774188]
+shape = SubResource("CircleShape2D_eow3j")

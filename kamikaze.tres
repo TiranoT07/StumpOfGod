@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Characters" format=3 uid="uid://dkd2tae4gm7lg"]
+
+[ext_resource type="Script" uid="uid://cjdfy6u51dxb5" path="res://characters.gd" id="1_d6506"]
+[ext_resource type="Texture2D" uid="uid://n1r81wkv8m70" path="res://kamikaze.png" id="2_5file"]
+
+[resource]
+script = ExtResource("1_d6506")
+sprite = ExtResource("2_5file")
+metadata/_custom_type_script = "uid://cjdfy6u51dxb5"
