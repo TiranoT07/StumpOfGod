@@ -5,11 +5,13 @@
 
 [resource]
 script = ExtResource("1_bj3fm")
-max_hp = 5
+max_hp = 7.0
 speed = 10
 damage = 2
 damage_type = "PROYECTILE"
 aggro = 128
 attack_range = 64
 sprite = ExtResource("2_th0l0")
+stamina_cost = 2
+essence_cost = 4
 metadata/_custom_type_script = "uid://cjdfy6u51dxb5"

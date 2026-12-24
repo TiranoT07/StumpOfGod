@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Powers" format=3 uid="uid://1ipony1ckk5q"]
+
+[ext_resource type="Script" uid="uid://ctnstuio2jy4t" path="res://powers.gd" id="1_jm5i4"]
+[ext_resource type="Texture2D" uid="uid://dyvhyrbwdvhcj" path="res://regenerationField.png" id="2_yijd2"]
+
+[resource]
+script = ExtResource("1_jm5i4")
+power = "REGENERATION"
+sprite = ExtResource("2_yijd2")
+metadata/_custom_type_script = "uid://ctnstuio2jy4t"

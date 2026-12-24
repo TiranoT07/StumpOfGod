@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 @export var info: Characters
-var health: int
+var health
 var info_recibed: bool
 var aggroing: bool
 var attacking: bool
@@ -61,12 +61,7 @@ func _on_attack_timeout() -> void:
 	closest_enemy_distance = 9999
 	for enemy in enemies:
 		if enemy:
-			if enemy == stump:
-				closest_enemy = stump
-				aggroing = true
-				stump_on_view = true
-				direction = global_position.direction_to(stump.global_position)
-			elif global_position.distance_to(enemy.global_position) < closest_enemy_distance and not stump_on_view:
+			if global_position.distance_to(enemy.global_position) < closest_enemy_distance and not stump_on_view:
 				closest_enemy_distance = global_position.distance_to(enemy.global_position)
 				closest_enemy = enemy
 				direction = global_position.direction_to(closest_enemy.global_position)
@@ -90,7 +85,7 @@ func take_damage(damage):
 	%AudioStreamPlayer2D.pitch_scale = randf_range(0.8, 1.0)
 	tween.tween_property($Sprite2D, "modulate", Color.RED, 0.1)
 	tween.tween_property($Sprite2D, "modulate", Color.WHITE, 0.1)
-	print(health)
+	update_health()
 	if health <= 0:
 		queue_free()
 
@@ -98,10 +93,7 @@ func _on_attacking_timeout() -> void:
 	if info.damage_type == "MELEE":
 		hitbox = %AttackRange.get_overlapping_bodies()
 		for body in hitbox:
-			if stump_on_view:
-				target = stump
-			if not stump_on_view:
-				target = closest_enemy
+			target = closest_enemy
 			if target.has_method("take_damage") and not cooldown:
 				cooldown = true
 				%AnimationPlayer.play("attack")
@@ -130,3 +122,7 @@ func _on_attacking_timeout() -> void:
 
 func _on_cooldown_timeout() -> void:
 	cooldown = false
+
+func update_health():
+	var current_size = health * 100 / info.max_hp
+	%HealthBar.value = current_size

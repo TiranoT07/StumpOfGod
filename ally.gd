@@ -1,12 +1,13 @@
 extends CharacterBody2D
 
 @export var info: Characters
-var health: int
+var health
 var info_recibed: bool
 var aggroing: bool
 var attacking: bool
 var cooldown: bool
 var has_target: bool
+var is_regenerating: bool
 var target
 var enemies: Array
 var hitbox: Array
@@ -33,7 +34,11 @@ func _physics_process(_delta: float) -> void:
 		update_animations()
 	if attacking:
 		velocity = Vector2(0,0)
+	if is_regenerating:
+		if %StartRegeneration.is_stopped():
+			%StartRegeneration.start()
 	move_and_slide()
+	
 	
 func _on_move_timeout() -> void:
 	if info and not aggroing and not attacking:
@@ -116,6 +121,32 @@ func take_damage(damage):
 	#%AudioStreamPlayer2D.pitch_scale = randf_range(0.8, 1.0)
 	tween.tween_property($Sprite2D, "modulate", Color.RED, 0.1)
 	tween.tween_property($Sprite2D, "modulate", Color.WHITE, 0.1)
-	print(health)
+	update_health_bar()
 	if health <= 0:
 		queue_free()
+
+func take_regeneration():
+	%Regeneration.start()
+	if not is_regenerating and health < info.max_hp:
+		is_regenerating = true
+	else:
+		%Regeneration.stop()
+		
+func _on_regeneration_timeout() -> void:
+	is_regenerating = false
+
+func _on_start_regeneration_timeout() -> void:
+	if not %Regeneration.is_stopped():
+		if %Regeneration.time_left >= 1:
+			if int(%Regeneration.time_left) % int(%Regeneration.time_left) == 0:
+				if health < info.max_hp:
+					print(health)
+					var tween = get_tree().create_tween()
+					tween.tween_property($Sprite2D, "modulate", Color.WEB_GREEN, 0.1)
+					tween.tween_property($Sprite2D, "modulate", Color.WHITE, 0.1)
+					update_health_bar()
+					health += 1
+
+func update_health_bar():
+	var current_size = health * 100 / info.max_hp
+	%HealthBar.value = current_size

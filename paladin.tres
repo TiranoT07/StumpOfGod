@@ -5,10 +5,12 @@
 
 [resource]
 script = ExtResource("1_857hc")
-max_hp = 20
+max_hp = 20.0
 speed = 10
 damage = 2
 aggro = 64
 attack_range = 10
 sprite = ExtResource("2_u0446")
+stamina_cost = 2
+essence_cost = 3
 metadata/_custom_type_script = "uid://cjdfy6u51dxb5"

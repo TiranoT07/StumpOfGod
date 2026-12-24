@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("1_cct6a")
-max_hp = 10
+max_hp = 15.0
 speed = 10
 damage = 4
 aggro = 64

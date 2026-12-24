@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("1_f33od")
-max_hp = 5
+max_hp = 10.0
 speed = 15
 damage = 2
 damage_type = "PROYECTILE"

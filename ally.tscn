@@ -61,10 +61,25 @@ _data = {
 &"walk": SubResource("Animation_bgssa")
 }
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q4svr"]
+bg_color = Color(0, 0, 0, 0.49019608)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1olia"]
+bg_color = Color(0, 1, 0.06493592, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
 [node name="Ally" type="CharacterBody2D" unique_id=1017597269]
 collision_mask = 32897
 motion_mode = 1
 script = ExtResource("1_ikv81")
+metadata/ally = 0
 
 [node name="Panel" type="Panel" parent="." unique_id=234598806]
 modulate = Color(1, 1, 1, 0.5764706)
@@ -72,6 +87,7 @@ offset_left = -5.0
 offset_top = 5.0
 offset_right = 5.0
 offset_bottom = 9.0
+mouse_filter = 1
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=778812055]
 texture = ExtResource("2_0mrcl")
@@ -114,7 +130,28 @@ autostart = true
 unique_name_in_owner = true
 one_shot = true
 
+[node name="Regeneration" type="Timer" parent="." unique_id=1780762735]
+unique_name_in_owner = true
+wait_time = 5.0
+
+[node name="StartRegeneration" type="Timer" parent="." unique_id=2101967333]
+unique_name_in_owner = true
+one_shot = true
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=1531207698]
+unique_name_in_owner = true
+offset_left = -6.0
+offset_top = 10.0
+offset_right = 6.0
+offset_bottom = 14.0
+theme_override_styles/background = SubResource("StyleBoxFlat_q4svr")
+theme_override_styles/fill = SubResource("StyleBoxFlat_1olia")
+value = 100.0
+show_percentage = false
+
 [connection signal="timeout" from="Move" to="." method="_on_move_timeout"]
 [connection signal="timeout" from="Attack" to="." method="_on_attack_timeout"]
 [connection signal="timeout" from="Attacking" to="." method="_on_attacking_timeout"]
 [connection signal="timeout" from="Cooldown" to="." method="_on_cooldown_timeout"]
+[connection signal="timeout" from="Regeneration" to="." method="_on_regeneration_timeout"]
+[connection signal="timeout" from="StartRegeneration" to="." method="_on_start_regeneration_timeout"]
