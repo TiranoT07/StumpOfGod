@@ -6,7 +6,11 @@ Itch.io: https://tiranot.itch.io/stump-of-god
 
 Everything made by me :p
 
-Except for the font:
+Except for the font and music:
 https://www.dafont.com/es/alagard.font
+
+Background Song : Terminated Tonight [Retro Gaming Version]
+Music provided and produced by LonePeakMusic 
+Video Link : https://www.youtube.com/watch?v=sS3yMp26E_w
 
 This project was made for Winter Bob Game Jam 2026 (https://itch.io/jam/bob-game-jam-2026).
