@@ -6,6 +6,7 @@
 [node name="Power" type="Area2D" unique_id=1855125885]
 top_level = true
 collision_layer = 0
+collision_mask = 5
 script = ExtResource("1_dskkw")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=883425551]
@@ -15,6 +16,8 @@ texture = ExtResource("2_3nes6")
 [node name="Timer" type="Timer" parent="." unique_id=840141727]
 wait_time = 4096.0
 one_shot = true
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1889587728]
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

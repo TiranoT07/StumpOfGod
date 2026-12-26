@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://bwwp04nq258n2" path="res://regeneration.png" id="12_80cx4"]
 [ext_resource type="Texture2D" uid="uid://pkdd7jnjmr4p" path="res://freeze.png" id="13_e8heu"]
 [ext_resource type="Texture2D" uid="uid://dr6k0s0hrx3ht" path="res://shield.png" id="14_rvswv"]
+[ext_resource type="AudioStream" uid="uid://cv806jboffe86" path="res://LonePeakMusic - Terminated Tonight [16 Bit Retro Gaming Version] - LonePeakMusic.mp3" id="16_80cx4"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_80nbo"]
 texture = ExtResource("1_80nbo")
@@ -89,50 +90,6 @@ anchors_preset = 0
 offset_right = 320.0
 offset_bottom = 180.0
 
-[node name="SkeletonButton" type="TextureButton" parent="CanvasLayer/Control" unique_id=2079154028]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 9.0
-offset_top = 35.0
-offset_right = 33.0
-offset_bottom = 59.0
-toggle_mode = true
-button_group = ExtResource("3_feb5d")
-texture_normal = ExtResource("4_fc0e3")
-
-[node name="KnightButton" type="TextureButton" parent="CanvasLayer/Control" unique_id=59898681]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 9.0
-offset_top = 69.0
-offset_right = 33.0
-offset_bottom = 93.0
-toggle_mode = true
-button_group = ExtResource("3_feb5d")
-texture_normal = ExtResource("5_7jktm")
-
-[node name="MageButton" type="TextureButton" parent="CanvasLayer/Control" unique_id=1131003388]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 9.0
-offset_top = 103.0
-offset_right = 33.0
-offset_bottom = 127.0
-toggle_mode = true
-button_group = ExtResource("3_feb5d")
-texture_normal = ExtResource("6_ryrav")
-
-[node name="PaladianButton" type="TextureButton" parent="CanvasLayer/Control" unique_id=1996315517]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 9.0
-offset_top = 137.0
-offset_right = 33.0
-offset_bottom = 161.0
-toggle_mode = true
-button_group = ExtResource("3_feb5d")
-texture_normal = ExtResource("7_eow3j")
-
 [node name="Stats" type="TextureRect" parent="CanvasLayer/Control" unique_id=296242316]
 layout_mode = 0
 offset_right = 118.0
@@ -176,38 +133,288 @@ theme_override_fonts/font = ExtResource("11_80cx4")
 theme_override_font_sizes/font_size = 6
 text = "0/20"
 
+[node name="Rounds" type="Label" parent="CanvasLayer/Control/Stats" unique_id=1662004170]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 2.0
+offset_top = 26.0
+offset_right = 31.0
+offset_bottom = 34.0
+theme_override_fonts/font = ExtResource("11_80cx4")
+theme_override_font_sizes/font_size = 8
+text = "Round: 1"
+
+[node name="SpellUse" type="Label" parent="CanvasLayer/Control/Stats" unique_id=403959391]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 94.0
+offset_top = 7.0
+offset_right = 114.0
+offset_bottom = 19.0
+theme_override_fonts/font = ExtResource("11_80cx4")
+theme_override_font_sizes/font_size = 12
+text = "2/2"
+
 [node name="Regeneration" type="TextureButton" parent="CanvasLayer/Control" unique_id=1165867051]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 50.0
+offset_left = 34.0
 offset_top = 4.0
-offset_right = 66.0
+offset_right = 50.0
 offset_bottom = 20.0
+mouse_default_cursor_shape = 2
 toggle_mode = true
 button_group = ExtResource("3_feb5d")
 texture_normal = ExtResource("12_80cx4")
+metadata/power_number = 1
+
+[node name="Keybind" type="Label" parent="CanvasLayer/Control/Regeneration" unique_id=2094405332]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 12.0
+offset_right = 18.0
+offset_bottom = 19.0
+theme_override_fonts/font = ExtResource("11_80cx4")
+theme_override_font_sizes/font_size = 6
+text = "Q"
 
 [node name="Freeze" type="TextureButton" parent="CanvasLayer/Control" unique_id=633471872]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 90.0
+offset_left = 74.0
 offset_top = 4.0
-offset_right = 106.0
+offset_right = 90.0
 offset_bottom = 20.0
+mouse_default_cursor_shape = 2
 toggle_mode = true
 button_group = ExtResource("3_feb5d")
 texture_normal = ExtResource("13_e8heu")
+metadata/power_number = 2
+
+[node name="Keybind" type="Label" parent="CanvasLayer/Control/Freeze" unique_id=38921573]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 12.0
+offset_right = 18.0
+offset_bottom = 19.0
+theme_override_fonts/font = ExtResource("11_80cx4")
+theme_override_font_sizes/font_size = 6
+text = "E"
 
 [node name="Shield" type="TextureButton" parent="CanvasLayer/Control" unique_id=2009941055]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 70.0
+offset_left = 54.0
 offset_top = 4.0
-offset_right = 86.0
+offset_right = 70.0
 offset_bottom = 20.0
+mouse_default_cursor_shape = 2
 toggle_mode = true
 button_group = ExtResource("3_feb5d")
 texture_normal = ExtResource("14_rvswv")
+metadata/power_number = 3
+
+[node name="Keybind" type="Label" parent="CanvasLayer/Control/Shield" unique_id=432427654]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 12.0
+offset_right = 18.0
+offset_bottom = 19.0
+theme_override_fonts/font = ExtResource("11_80cx4")
+theme_override_font_sizes/font_size = 6
+text = "W"
+
+[node name="Pause" type="ColorRect" parent="CanvasLayer/Control" unique_id=574241337]
+unique_name_in_owner = true
+visible = false
+self_modulate = Color(0, 0, 0, 0.48235294)
+layout_mode = 0
+offset_right = 320.0
+offset_bottom = 180.0
+
+[node name="GameOverText" type="Label" parent="CanvasLayer/Control/Pause" unique_id=39517667]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 47.0
+offset_right = 281.0
+offset_bottom = 96.0
+theme_override_fonts/font = ExtResource("11_80cx4")
+theme_override_font_sizes/font_size = 24
+text = "PAUSED
+Press \"P\" To Unpause"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GameOver" type="ColorRect" parent="CanvasLayer/Control" unique_id=1060536240]
+unique_name_in_owner = true
+visible = false
+self_modulate = Color(1, 0.22274458, 0.87966275, 0.44705883)
+top_level = true
+layout_mode = 0
+offset_right = 320.0
+offset_bottom = 180.0
+
+[node name="GameOverText" type="Label" parent="CanvasLayer/Control/GameOver" unique_id=1026823857]
+layout_mode = 0
+offset_left = 96.0
+offset_top = 61.0
+offset_right = 224.0
+offset_bottom = 84.0
+theme_override_colors/font_color = Color(0.26458687, 1, 0.9626804, 1)
+theme_override_fonts/font = ExtResource("11_80cx4")
+theme_override_font_sizes/font_size = 24
+text = "GAME OVER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ResetText" type="Label" parent="CanvasLayer/Control/GameOver" unique_id=640909118]
+layout_mode = 0
+offset_left = 122.0
+offset_top = 82.0
+offset_right = 199.0
+offset_bottom = 90.0
+theme_override_fonts/font = ExtResource("11_80cx4")
+theme_override_font_sizes/font_size = 8
+text = "Press \"R\" To Restart"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Highscore" type="Label" parent="CanvasLayer/Control/GameOver" unique_id=1975025517]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 129.0
+offset_top = 85.0
+offset_right = 192.0
+offset_bottom = 104.0
+theme_override_fonts/font = ExtResource("11_80cx4")
+theme_override_font_sizes/font_size = 8
+text = "Round reached: 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="UnitPanel" type="ColorRect" parent="CanvasLayer/Control" unique_id=1781437420]
+unique_name_in_owner = true
+visible = false
+self_modulate = Color(0, 0, 0, 0.68235296)
+layout_mode = 0
+offset_left = 35.0
+offset_top = 35.0
+offset_right = 75.0
+offset_bottom = 59.0
+
+[node name="UnitName" type="Label" parent="CanvasLayer/Control/UnitPanel" unique_id=244486476]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 8.0
+offset_top = 3.0
+offset_right = 32.0
+offset_bottom = 10.0
+theme_override_fonts/font = ExtResource("11_80cx4")
+theme_override_font_sizes/font_size = 6
+text = "Skeleton"
+
+[node name="StaminaCost" type="TextureRect" parent="CanvasLayer/Control/UnitPanel" unique_id=1683641268]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 13.0
+offset_right = 11.0
+offset_bottom = 19.0
+texture = ExtResource("10_215e1")
+
+[node name="SValue" type="Label" parent="CanvasLayer/Control/UnitPanel/StaminaCost" unique_id=1052167529]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 8.0
+offset_right = 11.0
+offset_bottom = 7.0
+theme_override_fonts/font = ExtResource("11_80cx4")
+theme_override_font_sizes/font_size = 6
+text = "0"
+
+[node name="EssenceCost" type="TextureRect" parent="CanvasLayer/Control/UnitPanel" unique_id=487144425]
+layout_mode = 0
+offset_left = 23.0
+offset_top = 13.0
+offset_right = 29.0
+offset_bottom = 19.0
+texture = ExtResource("11_7sc4i")
+
+[node name="EValue" type="Label" parent="CanvasLayer/Control/UnitPanel/EssenceCost" unique_id=398811919]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 8.0
+offset_right = 11.0
+offset_bottom = 7.0
+theme_override_fonts/font = ExtResource("11_80cx4")
+theme_override_font_sizes/font_size = 6
+text = "0"
+
+[node name="SkeletonButton" type="TextureButton" parent="CanvasLayer/Control" unique_id=2079154028]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 9.0
+offset_top = 35.0
+offset_right = 33.0
+offset_bottom = 59.0
+mouse_default_cursor_shape = 2
+toggle_mode = true
+button_group = ExtResource("3_feb5d")
+texture_normal = ExtResource("4_fc0e3")
+metadata/unit = "Skeleton"
+metadata/unit_number = 1
+
+[node name="KnightButton" type="TextureButton" parent="CanvasLayer/Control" unique_id=59898681]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 9.0
+offset_top = 69.0
+offset_right = 33.0
+offset_bottom = 93.0
+mouse_default_cursor_shape = 2
+toggle_mode = true
+button_group = ExtResource("3_feb5d")
+texture_normal = ExtResource("5_7jktm")
+metadata/unit = "Knight"
+metadata/unit_number = 2
+
+[node name="MageButton" type="TextureButton" parent="CanvasLayer/Control" unique_id=1131003388]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 9.0
+offset_top = 103.0
+offset_right = 33.0
+offset_bottom = 127.0
+mouse_default_cursor_shape = 2
+toggle_mode = true
+button_group = ExtResource("3_feb5d")
+texture_normal = ExtResource("6_ryrav")
+metadata/unit = "Mage"
+metadata/unit_number = 3
+
+[node name="PaladianButton" type="TextureButton" parent="CanvasLayer/Control" unique_id=1996315517]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 9.0
+offset_top = 137.0
+offset_right = 33.0
+offset_bottom = 161.0
+mouse_default_cursor_shape = 2
+toggle_mode = true
+button_group = ExtResource("3_feb5d")
+texture_normal = ExtResource("7_eow3j")
+metadata/unit = "Paladin"
+metadata/unit_number = 4
+
+[node name="EnemyWarning" type="Label" parent="CanvasLayer/Control" unique_id=795200081]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 60.0
+offset_top = 33.0
+offset_right = 261.0
+offset_bottom = 48.0
+theme_override_fonts/font = ExtResource("11_80cx4")
+text = "NEW ENEMY APPROACHING!"
 
 [node name="Path2D" type="Path2D" parent="." unique_id=1940730386]
 position = Vector2(5.044342, 1.7825235)
@@ -224,4 +431,22 @@ unique_name_in_owner = true
 one_shot = true
 autostart = true
 
+[node name="ShowPanel" type="Timer" parent="." unique_id=873140475]
+unique_name_in_owner = true
+wait_time = 0.05
+one_shot = true
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=570065247]
+unique_name_in_owner = true
+stream = ExtResource("16_80cx4")
+autoplay = true
+parameters/looping = true
+
+[node name="Warning" type="Timer" parent="." unique_id=273010889]
+unique_name_in_owner = true
+wait_time = 5.0
+one_shot = true
+
 [connection signal="timeout" from="Spawn" to="." method="_on_spawn_timeout"]
+[connection signal="timeout" from="ShowPanel" to="." method="_on_show_panel_timeout"]
+[connection signal="timeout" from="Warning" to="." method="_on_warning_timeout"]

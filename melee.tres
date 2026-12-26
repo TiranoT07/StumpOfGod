@@ -7,7 +7,7 @@
 script = ExtResource("1_cct6a")
 max_hp = 15.0
 speed = 10
-damage = 4
+damage = 5
 aggro = 64
 attack_range = 10
 sprite = ExtResource("2_rwiu7")

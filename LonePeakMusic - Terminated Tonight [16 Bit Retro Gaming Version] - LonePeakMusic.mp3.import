@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cv806jboffe86"
+path="res://.godot/imported/LonePeakMusic - Terminated Tonight [16 Bit Retro Gaming Version] - LonePeakMusic.mp3-6ec82e519fb47e8b70c52589ada5c92f.mp3str"
+
+[deps]
+
+source_file="res://LonePeakMusic - Terminated Tonight [16 Bit Retro Gaming Version] - LonePeakMusic.mp3"
+dest_files=["res://.godot/imported/LonePeakMusic - Terminated Tonight [16 Bit Retro Gaming Version] - LonePeakMusic.mp3-6ec82e519fb47e8b70c52589ada5c92f.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

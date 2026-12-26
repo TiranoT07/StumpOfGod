@@ -138,6 +138,11 @@ wait_time = 5.0
 unique_name_in_owner = true
 one_shot = true
 
+[node name="Shield" type="Timer" parent="." unique_id=202171377]
+unique_name_in_owner = true
+wait_time = 5.0
+one_shot = true
+
 [node name="HealthBar" type="ProgressBar" parent="." unique_id=1531207698]
 unique_name_in_owner = true
 offset_left = -6.0
@@ -155,3 +160,4 @@ show_percentage = false
 [connection signal="timeout" from="Cooldown" to="." method="_on_cooldown_timeout"]
 [connection signal="timeout" from="Regeneration" to="." method="_on_regeneration_timeout"]
 [connection signal="timeout" from="StartRegeneration" to="." method="_on_start_regeneration_timeout"]
+[connection signal="timeout" from="Shield" to="." method="_on_shield_timeout"]

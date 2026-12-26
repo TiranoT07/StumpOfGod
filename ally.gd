@@ -8,6 +8,7 @@ var attacking: bool
 var cooldown: bool
 var has_target: bool
 var is_regenerating: bool
+var has_shield: bool
 var target
 var enemies: Array
 var hitbox: Array
@@ -15,6 +16,11 @@ var direction
 var closest_enemy
 var closest_enemy_distance: float = 9999
 var proyectile = preload("res://mage_bullet.tscn")
+var hit_audio = preload("res://HumanHit.mp3")
+var proyectile_audio = preload("res://Bolt.mp3")
+var shield_sprite
+var shield = preload("res://shieldField.png")
+var shield_health = 0
 @onready var trash = get_node("/root/Game/Trash")
 
 func _ready() -> void:
@@ -87,7 +93,11 @@ func _on_attacking_timeout() -> void:
 			target = closest_enemy
 			if target.has_method("take_damage") and not cooldown:
 				cooldown = true
-				%AnimationPlayer.play("attack")
+				if $Sprite2D.flip_h == true:
+					%AnimationPlayer.play_backwards("attack")
+				else:
+					%AnimationPlayer.play("attack")
+				%AnimationPlayer.speed_scale = 1
 				%Cooldown.start()
 				target.take_damage(info.damage)
 				attacking = true
@@ -101,6 +111,7 @@ func _on_attacking_timeout() -> void:
 			if target.has_method("take_damage") and not cooldown:
 					cooldown = true
 					%AnimationPlayer.play("attack")
+					Signals.hit.emit(proyectile_audio)
 					var proyectile_clone = proyectile.instantiate()
 					proyectile_clone.global_position = %Marker2D.global_position
 					proyectile_clone.look_at(target.global_position)
@@ -115,22 +126,20 @@ func _on_cooldown_timeout() -> void:
 	cooldown = false
 
 func take_damage(damage):
-	health -= damage
-	var tween = get_tree().create_tween()
-	#%AudioStreamPlayer2D.play()
-	#%AudioStreamPlayer2D.pitch_scale = randf_range(0.8, 1.0)
-	tween.tween_property($Sprite2D, "modulate", Color.RED, 0.1)
-	tween.tween_property($Sprite2D, "modulate", Color.WHITE, 0.1)
-	update_health_bar()
-	if health <= 0:
-		queue_free()
+	if not has_shield:
+		health -= damage
+		var tween = get_tree().create_tween()
+		tween.tween_property($Sprite2D, "modulate", Color.RED, 0.1)
+		tween.tween_property($Sprite2D, "modulate", Color.WHITE, 0.1)
+		Signals.hit.emit(hit_audio)
+		update_health_bar()
+		if health <= 0:
+			queue_free()
 
 func take_regeneration():
 	%Regeneration.start()
 	if not is_regenerating and health < info.max_hp:
 		is_regenerating = true
-	else:
-		%Regeneration.stop()
 		
 func _on_regeneration_timeout() -> void:
 	is_regenerating = false
@@ -140,13 +149,27 @@ func _on_start_regeneration_timeout() -> void:
 		if %Regeneration.time_left >= 1:
 			if int(%Regeneration.time_left) % int(%Regeneration.time_left) == 0:
 				if health < info.max_hp:
-					print(health)
 					var tween = get_tree().create_tween()
 					tween.tween_property($Sprite2D, "modulate", Color.WEB_GREEN, 0.1)
 					tween.tween_property($Sprite2D, "modulate", Color.WHITE, 0.1)
+					health += 2
 					update_health_bar()
-					health += 1
+				if health > info.max_hp:
+					health = info.max_hp
 
 func update_health_bar():
 	var current_size = health * 100 / info.max_hp
 	%HealthBar.value = current_size
+
+func take_shield():
+	if not has_shield:
+		%Shield.start()
+		has_shield = true
+		shield_sprite = Sprite2D.new()
+		add_child(shield_sprite)
+		shield_sprite.texture = shield
+		shield_sprite.self_modulate.a = 0.3
+
+func _on_shield_timeout() -> void:
+	shield_sprite.queue_free()
+	has_shield = false

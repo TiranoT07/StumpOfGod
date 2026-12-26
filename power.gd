@@ -1,5 +1,6 @@
 extends Area2D
 @export var info: Powers
+var shield_given: bool
 
 func _ready() -> void:
 	$Sprite2D.texture = info.sprite
@@ -18,6 +19,23 @@ func _on_timer_timeout() -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if info.power == "REGENERATION":
-		if body.get_meta("ally") == 0:
-			if body.has_method("take_regeneration"):
-				body.take_regeneration()
+		var bodies = get_overlapping_bodies()
+		for collision in bodies:
+			var meta_list = collision.get_meta_list()
+			if meta_list.has("ally"):
+				if body.has_method("take_regeneration"):
+					body.take_regeneration()
+	elif info.power == "FREEZE":
+		var bodies = get_overlapping_bodies()
+		for collision in bodies:
+			var meta_list = collision.get_meta_list()
+			if meta_list.has("enemy"):
+				if body.has_method("take_freeze"):
+					body.take_freeze()
+	elif info.power == "SHIELD":
+		var meta_list = body.get_meta_list()
+		if meta_list.has("ally"):
+			if not shield_given:
+				if body.has_method("take_shield"):
+					shield_given = true
+					body.take_shield()

@@ -6,7 +6,22 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_eow3j"]
 radius = 16.0
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_twbc7"]
+bg_color = Color(0, 0, 0, 0.49019608)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4o4e5"]
+bg_color = Color(0.35761482, 0.85696006, 1, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
 [node name="Stump" type="StaticBody2D" unique_id=1941341403]
+process_mode = 3
 collision_layer = 32768
 collision_mask = 0
 script = ExtResource("1_twbc7")
@@ -16,3 +31,14 @@ texture = ExtResource("1_tdylo")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=87774188]
 shape = SubResource("CircleShape2D_eow3j")
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=1324399341]
+unique_name_in_owner = true
+offset_left = -16.0
+offset_top = 18.0
+offset_right = 16.0
+offset_bottom = 22.0
+theme_override_styles/background = SubResource("StyleBoxFlat_twbc7")
+theme_override_styles/fill = SubResource("StyleBoxFlat_4o4e5")
+value = 100.0
+show_percentage = false
